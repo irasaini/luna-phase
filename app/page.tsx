@@ -3,8 +3,6 @@
 import { useState, useCallback } from 'react'
 import { PhaseSelector } from '@/components/phase-selector'
 import { ContentCard } from '@/components/content-card'
-import { Button } from '@/components/ui/button'
-import { Sparkles } from 'lucide-react'
 
 export default function Home() {
   const [selectedPhase, setSelectedPhase] = useState<string | null>(null)
@@ -53,12 +51,9 @@ export default function Home() {
     setSelectedPhase(phase)
     setMealContent('')
     setWorkoutContent('')
-  }
-
-  const handleGenerate = () => {
-    if (!selectedPhase) return
-    generateContent(selectedPhase, 'meal')
-    generateContent(selectedPhase, 'workout')
+    // Auto-generate content immediately when a phase is selected
+    generateContent(phase, 'meal')
+    generateContent(phase, 'workout')
   }
 
   const handleRegenerateMeal = () => {
@@ -113,20 +108,6 @@ export default function Home() {
             selectedPhase={selectedPhase} 
             onSelectPhase={handlePhaseSelect} 
           />
-
-          {selectedPhase && (
-            <div className="flex justify-center mt-6">
-              <Button
-                onClick={handleGenerate}
-                size="lg"
-                className="gap-2 px-8"
-                disabled={mealLoading || workoutLoading}
-              >
-                <Sparkles className="w-5 h-5" />
-                Generate My Plan
-              </Button>
-            </div>
-          )}
         </div>
       </section>
 
