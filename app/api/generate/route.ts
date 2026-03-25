@@ -1,5 +1,9 @@
 import { streamText } from 'ai'
-import { openai } from '@ai-sdk/openai'
+import { createGroq } from '@ai-sdk/groq'
+
+const groq = createGroq({
+  apiKey: process.env.GROQ_API_KEY,
+})
 
 export async function POST(req: Request) {
   const { phase, type } = await req.json()
@@ -58,7 +62,7 @@ Provide:
 Keep it realistic for a home or gym setting.`
 
   const result = streamText({
-    model: openai('gpt-4o-mini'),
+    model: groq('llama-3.3-70b-versatile'),
     system: systemPrompt,
     prompt: `Generate a ${type === 'meal' ? 'meal recipe' : 'workout'} for the ${phase} phase.`,
   })
