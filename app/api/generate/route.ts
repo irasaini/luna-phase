@@ -1,4 +1,5 @@
 import { streamText } from 'ai'
+import { openai } from '@ai-sdk/openai'
 
 export async function POST(req: Request) {
   const { phase, type } = await req.json()
@@ -57,7 +58,7 @@ Provide:
 Keep it realistic for a home or gym setting.`
 
   const result = streamText({
-    model: 'openai/gpt-4o-mini',
+    model: openai('gpt-4o-mini'),
     system: systemPrompt,
     prompt: `Generate a ${type === 'meal' ? 'meal recipe' : 'workout'} for the ${phase} phase.`,
   })
